@@ -1,0 +1,23 @@
+export type App = {
+  size: "s2" | "s4" | "s6";
+  title: string;
+  desc: string;
+  stack: string[];
+  url?: string;
+  colors: [string, string];
+  mock: "site" | "dash" | "api" | "badge" | "nodes";
+};
+
+export const APPS: App[] = [
+  { size: "s4", title: "Immo Web", desc: "Site immobilier : publication de biens, comptes, newsletter et vérification KYC.", stack: ["Next.js", "Auth.js", "shadcn/ui"], url: "https://rosybrown-sandpiper-557720.hostingersite.com", colors: ["#6a5cff", "#ff6b9d"], mock: "site" },
+  { size: "s2", title: "Dashboard Admin", desc: "Validation des biens, suivi KYC, utilisateurs.", stack: ["React", "Admin"], url: "https://lyrical-bisque-antelope-64.hostingersite.com/", colors: ["#00c9a7", "#2563eb"], mock: "dash" },
+  { size: "s2", title: "Immo API", desc: "API REST et base MongoDB.", stack: ["NestJS", "Mongoose"], colors: ["#f59e0b", "#ef4444"], mock: "api" },
+  { size: "s4", title: "Gestion du personnel", desc: "Pointage des employés par scan de badge, à l’arrivée et au départ.", stack: ["React Native", "Expo"], url: "https://pointage.exemple.com", colors: ["#ec4899", "#8b5cf6"], mock: "badge" },
+  { size: "s4", title: "Stock manager mobile", desc: "Gestionnaire de stock mobile, avec base de données locale et systeme de synchronisation.", stack: ["React Native", "Expo", "Drizzle"], url: "https://stock.manager.exemple.com", colors: ["#65a4a7", "#21a4f5"], mock: 'nodes' },
+  { size: "s2", title: "Stock manager API", desc: "API REST, Auth(JWT), systême de synchronisation client serveur.", stack: ["NestJs", "MongoDB", "Passport"], colors: ["#f4a7b7", "#44a7b7"], mock: "api" },
+  { size: "s6", title: "Teampoint site officiel", desc: "Site de presentation teampoint l'application mobile de gestion du personnel", stack: ["Next.js"], colors: ["#aa2a4a", "#c6a7a7"], mock: "site" },
+  { size: "s4", title: "Site 01", desc: "Page web de presentation teampoint application", stack: ["Next.js"], colors: ["#aa2a4a", "#c6a7a7"], mock: "nodes" },
+  { size: "s2", title: "Site 02", desc: "Page web de presentation teampoint application", stack: ["Next.js"], colors: ["#aa2a4a", "#c6a7a7"], mock: "badge" },
+];
+
+export const STACK = ["Next.js", "NestJS", "React Native", "MongoDB", "Docker", "GitHub Actions", "TypeScript", "Tailwind", "n8n", "Expo"];

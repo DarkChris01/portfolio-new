@@ -1,24 +1,27 @@
-import { avatarArt } from "../lib/art";
+import { useTranslations } from "next-intl";
 import { STACK } from "../lib/data";
 
 export default function Hero() {
+  const t = useTranslations("Home");
+
   return (
     <>
       <header className="hero">
         <div>
-          <span className="tag"><i />Développeur full-stack · disponible</span>
-          <h1>Des <em>applications</em> pensées pour durer.</h1>
-          <p className="lead">Next.js, NestJS, React Native. Voici les applications que j’ai mises en place — ouvrez-les directement.</p>
+          <span className="tag"><i />{t("title")} · {t("available")}</span>
+          <h1>{t.rich("heading", { em: (chunks) => <em>{chunks}</em> })}</h1>
+          <p className="lead">{t("lead")}</p>
           <div className="cta">
-            <a className="btn p" href="#projets">Voir les projets</a>
-            <a className="btn s" href="#contact">Me contacter</a>
+            <a className="btn s" href="/cv.pdf" download>{t("cv")}</a>
+            <a className="btn p" href="#contact">{t("contact")}</a>
           </div>
         </div>
         <div className="avatar">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={avatarArt} alt="Portrait temporaire" />
-          <span className="chip c1">⚡ Next.js</span>
-          <span className="chip c2">🧩 NestJS</span>
+          <img className="bg-gray-700" src="/avatar.png" alt={t("avatarAlt")} />
+          <span className="chip c1">⚡ {t("chipApps")}</span>
+          <span className="chip c2">🧩 {t("chipAutomation")}</span>
+          <span className="chip c3">{t("chipAgent")}</span>
         </div>
       </header>
 

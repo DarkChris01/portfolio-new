@@ -1,0 +1,54 @@
+{
+  "Home": {
+    "title": "Développeur full-stack",
+    "project": "Projets",
+    "available": "Disponible",
+    "heading": "Des<em> applications</em> pensées pour durer.",
+    "lead": "Next.js, NestJS, React Native. Voici les applications que j’ai mises en place — ouvrez-les directement.",
+    "cv": "Télécharger CV",
+    "contact": "Me contacter",
+    "avatarAlt": "avatar",
+    "chipApps": "Applications",
+    "chipAutomation": "Automatisation",
+    "chipAgent": "Agent IA",
+    "projectCount": "{count} applications en ligne"
+  },
+  "Apps": {
+    "immoWeb": "Site immobilier : publication de biens, comptes, newsletter et vérification KYC.",
+    "dashboard": "Validation des biens, suivi KYC, utilisateurs.",
+    "immoApi": "API REST et base MongoDB.",
+    "teampoint": "Application de pointage par scan QR avec système de templates intégré.",
+    "stockMobile": "Gestionnaire de stock mobile, avec base de données locale et système de synchronisation.",
+    "stockApi": "API REST, authentification JWT, système de synchronisation client-serveur.",
+    "teampointSite": "Site de présentation de Teampoint, l'application mobile de gestion du personnel.",
+    "site01": "Page web de présentation de l'application Teampoint.",
+    "site02": "Page web de présentation de l'application Teampoint."
+  },
+  "Card": {
+    "preview": "Aperçu de {title}",
+    "open": "Ouvrir l’application",
+    "download": "Télécharger l’application"
+  },
+  "Contact": {
+    "title": "Un projet en tête ?",
+    "lead": "Application web, mobile, API ou outil interne : décrivez votre besoin, je vous réponds rapidement.",
+    "whatsapp": "Contacter sur WhatsApp",
+    "name": "Nom",
+    "namePh": "Votre nom",
+    "email": "Email",
+    "emailPh": "vous@exemple.com",
+    "typeLabel": "Type de projet",
+    "message": "Message",
+    "messagePh": "Parlez-moi de votre projet…",
+    "submit": "Envoyer un email →"
+  },
+  "platform": {
+    "web": "Application web",
+    "mobile": "Application mobile",
+    "api": "API",
+    "agent": "Agent IA",
+    "automation": "Automatisation",
+    "tool": "Outil interne",
+    "other":"Autre"
+  }
+}

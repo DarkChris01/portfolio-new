@@ -1,0 +1,54 @@
+{
+  "Home": {
+    "title": "Full-stack Developer",
+    "project": "Projects",
+    "available": "Available",
+    "heading": "<em>Applications</em> built to last.",
+    "lead": "Next.js, NestJS, React Native. Here are the applications I’ve built — open them directly.",
+    "cv": "Download CV",
+    "contact": "Contact me",
+    "avatarAlt": "avatar",
+    "chipApps": "Applications",
+    "chipAutomation": "Automation",
+    "chipAgent": "AI Agent",
+    "projectCount": "{count} applications online"
+  },
+  "Apps": {
+    "immoWeb": "Real estate website: property listings, accounts, newsletter and KYC verification.",
+    "dashboard": "Property validation, KYC tracking, users.",
+    "immoApi": "REST API and MongoDB database.",
+    "teampoint": "Attendance app with QR code scanning and a built-in template system.",
+    "stockMobile": "Mobile stock manager with a local database and a synchronization system.",
+    "stockApi": "REST API, JWT authentication, client-server synchronization system.",
+    "teampointSite": "Showcase website for Teampoint, the mobile staff management app.",
+    "site01": "Presentation web page for the Teampoint application.",
+    "site02": "Presentation web page for the Teampoint application."
+  },
+  "Card": {
+    "preview": "Preview of {title}",
+    "open": "Open the application",
+    "download": "Download the application"
+  },
+  "Contact": {
+    "title": "Got a project in mind?",
+    "lead": "Web app, mobile app, API or internal tool: describe your need and I'll get back to you quickly.",
+    "whatsapp": "Contact on WhatsApp",
+    "name": "Name",
+    "namePh": "Your name",
+    "email": "Email",
+    "emailPh": "you@example.com",
+    "typeLabel": "Project type",
+    "message": "Message",
+    "messagePh": "Tell me about your project…",
+    "submit": "Send an email →"
+  },
+  "platform": {
+    "web": "Web app",
+    "mobile": "Mobile app",
+    "api": "API",
+    "agent": "AI Agent",
+    "automation": "Automation",
+    "tool": "Internal tool",
+    "other": "Other"
+  }
+}

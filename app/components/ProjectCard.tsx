@@ -2,10 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 import { App } from "../lib/data";
 import { appArt } from "../lib/art";
+import { useTranslations } from "next-intl";
 
 export default function ProjectCard({ app, index }: { app: App; index: number }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [visible, setVisible] = useState(false);
+  const t = useTranslations("Apps");
+  const tc = useTranslations("Card");
 
   useEffect(() => {
     const el = ref.current;
@@ -30,7 +33,7 @@ export default function ProjectCard({ app, index }: { app: App; index: number })
       target="_blank"
       rel="noopener noreferrer"
       className={`card ${app.size}${visible ? " in" : ""}`}
-      // style={{ transitionDelay: `${(index % 3) * 80}ms` }}
+      style={{ transitionDelay: `${(index % 3) * 80}ms` }}
       onPointerMove={onMove}
     >
       <div className="shot">
@@ -39,9 +42,9 @@ export default function ProjectCard({ app, index }: { app: App; index: number })
       </div>
       <div className="body">
         <h3>{app.title}</h3>
-        <p>{app.desc}</p>
+        <p>{t(app.id)}</p>
         <div className="chips">{app.stack.map((s) => <span key={s}>{s}</span>)}</div>
-        {app.url && <div className="go">Ouvrir l’application <b>↗</b></div>}
+        {app.url && <div className="go">{tc("open")}</div>}
       </div>
     </a>
   );

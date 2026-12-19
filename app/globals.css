@@ -125,6 +125,7 @@ body {
 
 .wrap {
   max-width: 1120px;
+  width: 100%;
   margin: 0 auto;
   padding: 18px 20px 60px
 }
@@ -187,7 +188,7 @@ nav {
   grid-template-columns: 1.4fr 1fr;
   gap: 30px;
   align-items: center;
-  padding: 70px 0 50px
+  padding: 70px 0px 50px
 }
 
 .tag {
@@ -322,18 +323,18 @@ h1 em {
 
 .chip.c1 {
   top: 8%;
-  left: -6%
+  left: -16%
 }
 
 .chip.c2 {
   bottom: 12%;
-  right: -4%;
+  right: -24%;
   animation-delay: -2s
 }
 
 .chip.c3 {
   top: 16%;
-  right: -12%;
+  right: -0%;
   animation-delay: -5s
 }
 

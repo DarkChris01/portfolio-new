@@ -6,7 +6,7 @@ export default function Hero() {
 
   return (
     <>
-      <header className="hero">
+      <header className="hero flex-col-reverse md:flex-row">
         <div>
           <span className="tag"><i />{t("title")} · {t("available")}</span>
           <h1>{t.rich("heading", { em: (chunks) => <em>{chunks}</em> })}</h1>
@@ -16,12 +16,13 @@ export default function Hero() {
             <a className="btn p" href="#contact">{t("contact")}</a>
           </div>
         </div>
-        <div className="avatar">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg-gray-700" src="/avatar.png" alt={t("avatarAlt")} />
-          <span className="chip c1">⚡ {t("chipApps")}</span>
-          <span className="chip c2">🧩 {t("chipAutomation")}</span>
-          <span className="chip c3">{t("chipAgent")}</span>
+        <div className="flex flex-col justify-center items-center gap-4">
+          <div className="avatar">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="bg-gray-700" src="/avatar.png" alt={t("avatarAlt")} />
+            <span className="chip c1">⚡ {t("chipApps")}</span>
+            <span className="chip c2"> 🧠 {t("chipAgent")}</span>
+          </div>
         </div>
       </header>
 

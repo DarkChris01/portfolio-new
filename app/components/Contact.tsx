@@ -8,6 +8,10 @@ const TYPES = ["web", "mobile", "api", "agent", "automation", "tool", "other"] a
 type FormProps = { name: string; email: string; type: "web" | "mobile" | "api" | "agent" | "automation" | "tool" | "other"; message: string };
 
 export default function Contact() {
+
+  const t = useTranslations("Contact");
+  const tp = useTranslations("platform");
+
   const [form, setForm] = useState<FormProps>({ name: "", email: "", type: TYPES[0], message: "" });
   const [error, setError] = useState("");
 
@@ -19,21 +23,32 @@ export default function Contact() {
 
   const text = () =>
     `Bonjour, je suis ${form.name || "…"}.\nProjet : ${form.type}\n\n${form.message}`.trim();
-
-  const send = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || form.message.trim().length < 10) {
-      setError("Renseignez votre nom, un email valide et un message d’au moins 10 caractères.");
-      return;
-    }
-    const body = `${text()}\n\nMon email : ${form.email}`;
-    window.location.href = `mailto:${data.email}?subject=${encodeURIComponent(`Projet ${form.type} — ${form.name}`)}&body=${encodeURIComponent(body)}`;
-  };
-
   const wa = `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text())}`;
 
-  const t = useTranslations("Contact");
-  const tp = useTranslations("platform");
+  const send = async (e: React.FormEvent) => {
+  e.preventDefault();
+  if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || form.message.trim().length < 10) {
+    setError(t("error"));
+    return;
+  }
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_key: "TA_CLE_PUBLIQUE",
+        name: form.name,
+        email: form.email,
+        subject: t("subject", { type: tp(form.type), name: form.name }),
+        message: form.message,
+      }),
+    });
+    if (!res.ok) throw new Error();
+    setForm({ name: "", email: "", type: TYPES[0], message: "" });
+  } catch {
+    setError(t("sendError"));
+  }
+};
 
   return (
     <section className="contact" id="contact">

@@ -26,29 +26,30 @@ export default function Contact() {
   const wa = `https://wa.me/${data.whatsapp}?text=${encodeURIComponent(text())}`;
 
   const send = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || form.message.trim().length < 10) {
-    setError(t("error"));
-    return;
-  }
-  try {
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        access_key: "TA_CLE_PUBLIQUE",
-        name: form.name,
-        email: form.email,
-        subject: t("subject", { type: tp(form.type), name: form.name }),
-        message: form.message,
-      }),
-    });
-    if (!res.ok) throw new Error();
-    setForm({ name: "", email: "", type: TYPES[0], message: "" });
-  } catch {
-    setError(t("sendError"));
-  }
-};
+    setError("")
+    e.preventDefault();
+    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email) || form.message.trim().length < 10) {
+      setError(t("error"));
+      return;
+    }
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY as string,
+          name: form.name,
+          email: form.email,
+          subject: t("subject", { type: tp(form.type), name: form.name }),
+          message: form.message,
+        }),
+      });
+      if (!res.ok) throw new Error();
+      setForm({ name: "", email: "", type: TYPES[0], message: "" });
+    } catch {
+      setError(t("sendError"));
+    }
+  };
 
   return (
     <section className="contact" id="contact">

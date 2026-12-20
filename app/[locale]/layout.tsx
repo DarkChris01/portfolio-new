@@ -9,6 +9,7 @@ import { Suspense } from "react";
 const font = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
 
 export const metadata = {
+  title:"BAPES YOP - Fullstack developer",
   icons: { icon: "/avatar.png" },
 };
 

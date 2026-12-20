@@ -40,7 +40,10 @@
     "typeLabel": "Type de projet",
     "message": "Message",
     "messagePh": "Parlez-moi de votre projet…",
-    "submit": "Envoyer un email →"
+    "submit": "Envoyer un email →",
+    "sendError": "L’envoi a échoué. Réessayez ou contactez-moi sur WhatsApp.",
+    "subject": "Projet {type} — {name}",
+    "error": "Renseignez votre nom, un email valide et un message d’au moins 10 caractères."
   },
   "platform": {
     "web": "Application web",
@@ -49,6 +52,6 @@
     "agent": "Agent IA",
     "automation": "Automatisation",
     "tool": "Outil interne",
-    "other":"Autre"
+    "other": "Autre"
   }
 }

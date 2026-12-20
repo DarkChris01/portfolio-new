@@ -40,7 +40,10 @@
     "typeLabel": "Project type",
     "message": "Message",
     "messagePh": "Tell me about your project…",
-    "submit": "Send an email →"
+    "submit": "Send an email →",
+    "sendError": "Sending failed. Please try again or contact me on WhatsApp.",
+    "subject": "{type} project — {name}",
+    "error": "Enter your name, a valid email and a message of at least 10 characters."
   },
   "platform": {
     "web": "Web app",

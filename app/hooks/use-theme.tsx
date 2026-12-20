@@ -10,23 +10,19 @@ export const ThemeContext = createContext<{
 }>({ theme: "system", toggleTheme: () => { } });
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("system");
+  const [theme, setThemeState] = useState<Theme>("system");
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme") as Theme | null;
-    if (storedTheme) {
-      setTheme(storedTheme);
-    }
+    const th = localStorage.getItem("tp-theme");
+    if (th === "light" || th === "dark") setThemeState(th);
+    if (th) document.documentElement.setAttribute("data-theme", th);
   }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    localStorage.setItem("theme", theme);
-    root.setAttribute("data-theme", theme);
-  }, [theme]);
-
   const toggleTheme = () => {
-    setTheme((t) => (t === "dark" ? "light" : "dark"));
+    setThemeState((t) => (t === "dark" ? "light" : "dark"));
+    const root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    localStorage.setItem("tp-theme", theme)
   }
 
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
